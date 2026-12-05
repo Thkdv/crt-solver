@@ -1,6 +1,8 @@
 """
 Chinese Remainder Theorem (CRT) Solver
 Enabling Assessment 3 - Kyle Donaire
+Live website: https://thkdv.github.io/crt-solver/
+Source code:  https://github.com/Thkdv/crt-solver
 
 Solves a system of linear congruences
 
