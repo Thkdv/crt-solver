@@ -1,0 +1,184 @@
+======================================================================
+Test 1 - Pairwise coprime (Sun Zi's classic problem)
+----------------------------------------------------------------------
+System:
+    x ≡ 2 (mod 3)
+    x ≡ 3 (mod 5)
+    x ≡ 2 (mod 7)
+
+Step 1. M = 3 · 5 · 7 = 105
+Step 2. For each congruence: Mi = M / mi, yi = Mi⁻¹ (mod mi) by Extended Euclid
+  i=1: M1 = 105/3 = 35;  35 mod 3 = 2
+        3 = 1·2 + 1
+        2 = 2·1 + 0
+        back-substitute: 1 = (-1)·2 + (1)·3  ->  2⁻¹ ≡ 2 (mod 3)
+        y1 = 2   (check: 35·2 = 70 ≡ 1 mod 3)
+        a1·M1·y1 = 2·35·2 = 140
+  i=2: M2 = 105/5 = 21;  21 mod 5 = 1
+        5 = 5·1 + 0
+        back-substitute: 1 = (1)·1 + (0)·5  ->  1⁻¹ ≡ 1 (mod 5)
+        y2 = 1   (check: 21·1 = 21 ≡ 1 mod 5)
+        a2·M2·y2 = 3·21·1 = 63
+  i=3: M3 = 105/7 = 15;  15 mod 7 = 1
+        7 = 7·1 + 0
+        back-substitute: 1 = (1)·1 + (0)·7  ->  1⁻¹ ≡ 1 (mod 7)
+        y3 = 1   (check: 15·1 = 15 ≡ 1 mod 7)
+        a3·M3·y3 = 2·15·1 = 30
+Step 3. x = Σ ai·Mi·yi = 233 ≡ 23 (mod 105)
+
+RESULT: x ≡ 23 (mod 105)
+  Smallest non-negative solution: x = 23
+  Unique modulo the product M = 105
+  Check: 23 mod 3 = 2, 23 mod 5 = 3, 23 mod 7 = 2  ->  VERIFIED
+======================================================================
+
+======================================================================
+Test 2 - Pairwise coprime, four congruences
+----------------------------------------------------------------------
+System:
+    x ≡ 1 (mod 5)
+    x ≡ 2 (mod 7)
+    x ≡ 3 (mod 9)
+    x ≡ 4 (mod 11)
+
+Step 1. M = 5 · 7 · 9 · 11 = 3465
+Step 2. For each congruence: Mi = M / mi, yi = Mi⁻¹ (mod mi) by Extended Euclid
+  i=1: M1 = 3465/5 = 693;  693 mod 5 = 3
+        5 = 1·3 + 2
+        3 = 1·2 + 1
+        2 = 2·1 + 0
+        back-substitute: 1 = (2)·3 + (-1)·5  ->  3⁻¹ ≡ 2 (mod 5)
+        y1 = 2   (check: 693·2 = 1386 ≡ 1 mod 5)
+        a1·M1·y1 = 1·693·2 = 1386
+  i=2: M2 = 3465/7 = 495;  495 mod 7 = 5
+        7 = 1·5 + 2
+        5 = 2·2 + 1
+        2 = 2·1 + 0
+        back-substitute: 1 = (3)·5 + (-2)·7  ->  5⁻¹ ≡ 3 (mod 7)
+        y2 = 3   (check: 495·3 = 1485 ≡ 1 mod 7)
+        a2·M2·y2 = 2·495·3 = 2970
+  i=3: M3 = 3465/9 = 385;  385 mod 9 = 7
+        9 = 1·7 + 2
+        7 = 3·2 + 1
+        2 = 2·1 + 0
+        back-substitute: 1 = (4)·7 + (-3)·9  ->  7⁻¹ ≡ 4 (mod 9)
+        y3 = 4   (check: 385·4 = 1540 ≡ 1 mod 9)
+        a3·M3·y3 = 3·385·4 = 4620
+  i=4: M4 = 3465/11 = 315;  315 mod 11 = 7
+        11 = 1·7 + 4
+        7 = 1·4 + 3
+        4 = 1·3 + 1
+        3 = 3·1 + 0
+        back-substitute: 1 = (-3)·7 + (2)·11  ->  7⁻¹ ≡ 8 (mod 11)
+        y4 = 8   (check: 315·8 = 2520 ≡ 1 mod 11)
+        a4·M4·y4 = 4·315·8 = 10080
+Step 3. x = Σ ai·Mi·yi = 19056 ≡ 1731 (mod 3465)
+
+RESULT: x ≡ 1731 (mod 3465)
+  Smallest non-negative solution: x = 1731
+  Unique modulo the product M = 3465
+  Check: 1731 mod 5 = 1, 1731 mod 7 = 2, 1731 mod 9 = 3, 1731 mod 11 = 4  ->  VERIFIED
+======================================================================
+
+======================================================================
+Test 3 - Non-coprime moduli, COMPATIBLE system
+----------------------------------------------------------------------
+System:
+    x ≡ 3 (mod 4)
+    x ≡ 5 (mod 6)
+    x ≡ 7 (mod 10)
+
+gcd(4, 6) = 2 ≠ 1
+Moduli are NOT pairwise coprime, so merge the congruences two at a time:
+  x ≡ a (mod m), x ≡ b (mod n) has a solution  ⟺  gcd(m, n) | (b - a)
+  Merge x ≡ 3 (mod 4) with x ≡ 5 (mod 6):
+    gcd(4, 6) = 2;  5 - 3 = 2
+    2 | 2  ✓.  Write x = 3 + 4t, need 4t ≡ 2 (mod 6)
+    divide by 2: 2t ≡ 1 (mod 3)
+    inverse of 2 ≡ 2 (mod 3) by Extended Euclid:
+        3 = 1·2 + 1
+        2 = 2·1 + 0
+        back-substitute: 1 = (-1)·2 + (1)·3  ->  2⁻¹ ≡ 2 (mod 3)
+    2⁻¹ ≡ 2 (mod 3),  t ≡ 1·2 ≡ 2 (mod 3)
+    x = 3 + 4·2 = 11  ->  x ≡ 11 (mod lcm = 12)
+  Merge x ≡ 11 (mod 12) with x ≡ 7 (mod 10):
+    gcd(12, 10) = 2;  7 - 11 = -4
+    2 | -4  ✓.  Write x = 11 + 12t, need 12t ≡ -4 (mod 10)
+    divide by 2: 6t ≡ -2 (mod 5)
+    inverse of 6 ≡ 1 (mod 5) by Extended Euclid:
+        5 = 5·1 + 0
+        back-substitute: 1 = (1)·1 + (0)·5  ->  1⁻¹ ≡ 1 (mod 5)
+    6⁻¹ ≡ 1 (mod 5),  t ≡ -2·1 ≡ 3 (mod 5)
+    x = 11 + 12·3 = 47  ->  x ≡ 47 (mod lcm = 60)
+
+RESULT: x ≡ 47 (mod 60)
+  Smallest non-negative solution: x = 47
+  Unique modulo lcm = 60; modulo the product M = 240 there are 4 solutions:
+  47, 107, 167, 227
+  Check: 47 mod 4 = 3, 47 mod 6 = 5, 47 mod 10 = 7  ->  VERIFIED
+======================================================================
+
+======================================================================
+Test 4 - Non-coprime moduli, INCONSISTENT system
+----------------------------------------------------------------------
+System:
+    x ≡ 1 (mod 4)
+    x ≡ 2 (mod 6)
+
+gcd(4, 6) = 2 ≠ 1
+Moduli are NOT pairwise coprime, so merge the congruences two at a time:
+  x ≡ a (mod m), x ≡ b (mod n) has a solution  ⟺  gcd(m, n) | (b - a)
+  Merge x ≡ 1 (mod 4) with x ≡ 2 (mod 6):
+    gcd(4, 6) = 2;  2 - 1 = 1
+    2 ∤ 1  ->  INCONSISTENT
+
+RESULT: NO SOLUTION (inconsistent system)
+  Why: gcd(4, 6) = 2 does not divide 2 - 1 = 1, so x ≡ 1 (mod 4) and x ≡ 2 (mod 6) contradict each other
+======================================================================
+
+======================================================================
+Test 5 - Edge cases: negative residue, residue >= modulus, modulus 1
+----------------------------------------------------------------------
+System:
+    x ≡ -1 (mod 10)
+    x ≡ 25 (mod 12)
+    x ≡ 4 (mod 1)
+Residues reduced into 0..m-1:
+    x ≡ 9 (mod 10)
+    x ≡ 1 (mod 12)
+    x ≡ 0 (mod 1)
+
+gcd(10, 12) = 2 ≠ 1
+Moduli are NOT pairwise coprime, so merge the congruences two at a time:
+  x ≡ a (mod m), x ≡ b (mod n) has a solution  ⟺  gcd(m, n) | (b - a)
+  Merge x ≡ 9 (mod 10) with x ≡ 1 (mod 12):
+    gcd(10, 12) = 2;  1 - 9 = -8
+    2 | -8  ✓.  Write x = 9 + 10t, need 10t ≡ -8 (mod 12)
+    divide by 2: 5t ≡ -4 (mod 6)
+    inverse of 5 ≡ 5 (mod 6) by Extended Euclid:
+        6 = 1·5 + 1
+        5 = 5·1 + 0
+        back-substitute: 1 = (-1)·5 + (1)·6  ->  5⁻¹ ≡ 5 (mod 6)
+    5⁻¹ ≡ 5 (mod 6),  t ≡ -4·5 ≡ 4 (mod 6)
+    x = 9 + 10·4 = 49  ->  x ≡ 49 (mod lcm = 60)
+  x ≡ 0 (mod 1) holds for every integer - nothing to merge
+
+RESULT: x ≡ 49 (mod 60)
+  Smallest non-negative solution: x = 49
+  Unique modulo lcm = 60; modulo the product M = 120 there are 2 solutions:
+  49, 109
+  Check: 49 mod 10 = 9, 49 mod 12 = 1, 49 mod 1 = 0  ->  VERIFIED
+======================================================================
+
+======================================================================
+Test 5 (continued) - invalid input is rejected, not crashed on
+----------------------------------------------------------------------
+  modulus 0          -> rejected: modulus m1 is 0 - a congruence modulo 0 is undefined
+  negative modulus   -> rejected: modulus m2 = -5 is negative - moduli must be positive
+  count mismatch     -> rejected: 3 residues but 2 moduli - each congruence needs both
+  empty system       -> rejected: the system needs at least one congruence
+  non-integer value  -> rejected: residue a2 must be an integer, got 2.5
+  typed 'abc'        -> rejected: modulus m1 must be a whole number, got 'abc'
+  typed ''           -> rejected: modulus m1 is empty - please type a whole number
+  typed '3.7'        -> rejected: modulus m1 must be a whole number, got '3.7'
+======================================================================

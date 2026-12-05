@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.venv/
+
+# Web app (web/ has its own .gitignore for Next.js output)
+web/node_modules/
+web/.next/
+web/out/
+
+# personal notes for the recording
+DEMO_SCRIPT.md
+
+# local tooling
+.claude/
